@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To Do List 🌌💫</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Halaman Login Tengah -->
+  <section id="bagianLogin" class="halaman-login">
+    <div class="kartu-login">
+      <h1>To Do List 🌌💫</h1>
+      <p class="subjudul-login">Pilih profil sheet untuk melanjutkan.</p>
+
+      <form id="formIdentitas">
+        <div class="grup-input">
+          <label for="inputNama">Pilih profil</label>
+          <select id="inputNama" required>
+            <option value="">-- Pilih --</option>
+            <option value="Keiyona">Keiyona</option>
+            <option value="semesta">Semesta</option>
+          </select>
+        </div>
+        <button type="submit" id="tombolMasuk" class="tombol-utama">Oke</button>
+        <p id="pesanLogin" class="pesan-status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Halaman Utama -->
+  <div id="bagianUtama" class="wadah tersembunyi">
+    <header>
+      <div class="judul-profil">
+        <h1 id="judulUtama">To Do List</h1>
+        <button id="ikonProfil" class="ikon-profil tersembunyi" type="button" aria-label="Animasi profil"><span></span></button>
+      </div>
+      <p>Data akan tersimpan juga di spreadsheet</p>
+    </header>
+
+    <section class="kartu kontrol kartu-profil">
+      <div>
+        <strong id="infoSiswa">Pilihan</strong>
+        <span id="statusKoneksi" class="badge-status">Menunggu sync</span>
+      </div>
+      <div class="kelompok-kontrol">
+        <label for="pilihBulan">Bulan:</label>
+        <select id="pilihBulan">
+          <option value="0">Januari</option>
+          <option value="1">Februari</option>
+          <option value="2">Maret</option>
+          <option value="3">April</option>
+          <option value="4">Mei</option>
+          <option value="5">Juni</option>
+          <option value="6">Juli</option>
+          <option value="7">Agustus</option>
+          <option value="8">September</option>
+          <option value="9">Oktober</option>
+          <option value="10">November</option>
+          <option value="11">Desember</option>
+        </select>
+
+        <label for="pilihTanggal">Tanggal:</label>
+        <select id="pilihTanggal"></select>
+
+        <button id="tombolMuatUlang" class="tombol-sekunder" type="button">Sync Ulang</button>
+        <button id="tombolKeluar" class="tombol-sekunder" type="button">Keluar</button>
+      </div>
+    </section>
+
+    <!-- Checklist 3 Kolom Berdasarkan JENIS -->
+    <section class="kartu kartu-checklist">
+      <div class="kepala-bagian">
+        <h2>Checklist Aktivitas (<span id="labelTanggal">1 Januari</span>)</h2>
+        <span id="ringkasanHarian" class="ringkasan-kecil">0/0 (0%)</span>
+      </div>
+      <div id="wadahCentang" class="grid-3-kolom"></div>
+      <p id="pesanStatus" class="pesan-status">Siap sinkron dengan Google Sheets.</p>
+    </section>
+
+    <!-- Bagian Bawah: Pengingat Hari Esok dan Rekapitulasi -->
+    <section class="grid-bawah">
+      <div class="kolom-pengingat">
+        <div class="kartu pengingat-kartu tema-pengingat">
+          <div class="kepala-pengingat">
+            <h2>Pengingat untuk hari esok</h2>
+            <button id="btnSalinPengingat" type="button" class="tombol-sekunder">
+              Salin Pengingat
+            </button>
+          </div>
+          <p class="status-kecil">Satu pengingat per baris. Tekan Enter untuk menambahkan; pengingat akan menjadi target pada tanggal berikutnya.</p>
+          <form id="formTambahPengingat" class="baris-form">
+            <input id="inputPengingat" type="text" maxlength="200" placeholder="Tulis pengingat lalu tekan Enter" />
+            <button type="submit" class="tombol-aksi">Tambah</button>
+          </form>
+          <ul id="daftarPengingat" class="daftar-catatan"></ul>
+          <p id="statusSalin" class="status-kecil">Belum ada pengingat.</p>
+        </div>
+
+        <div class="kartu target-kartu tema-target">
+          <h2>Target Tambahan Hari Ini</h2>
+          <p class="status-kecil">Diambil dari pengingat tanggal sebelumnya. Anda juga dapat menambahkan target manual.</p>
+          <form id="formTambahTarget" class="baris-form">
+            <input id="inputTarget" type="text" maxlength="200" placeholder="Tulis target tambahan lalu tekan Enter" />
+            <button type="submit" class="tombol-aksi">Tambah Target</button>
+          </form>
+          <ul id="daftarTargetHariIni" class="daftar-catatan"></ul>
+          <p id="statusTarget" class="status-kecil">Belum ada target tambahan.</p>
+        </div>
+      </div>
+
+      <div class="kartu rekap-pojok-bawah tema-rekap">
+        <div class="kepala-grafik">
+          <div>
+            <h2>Rekapitulasi</h2>
+            <p class="sub-kecil">
+              <strong id="labelPeriodeRekap">Pilih periode rekap</strong>
+            </p>
+          </div>
+          <div class="kontrol-rekap">
+            <label for="pilihModeRekap">Tampilkan:</label>
+            <select id="pilihModeRekap">
+              <option value="harian">Harian</option>
+              <option value="bulanan" selected>Bulanan</option>
+            </select>
+            <div class="grup-toggle" aria-label="Jenis grafik">
+              <button type="button" class="btn-mini aktif" data-tipe="bar">Bar</button>
+              <button type="button" class="btn-mini" data-tipe="pie">Pie</button>
+              <button type="button" class="btn-mini" data-tipe="line">Peningkatan</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ringkasan-rekap">
+          <div class="metrik-rekap">
+            <span>Terlaksana</span>
+            <strong id="persenTerlaksana">0%</strong>
+            <small id="jumlahTerlaksana">0 kegiatan</small>
+          </div>
+          <div class="metrik-rekap">
+            <span>Tidak terlaksana</span>
+            <strong id="persenTidakTerlaksana">0%</strong>
+            <small id="jumlahTidakTerlaksana">0 kegiatan</small>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="chartRekapBulanan"></canvas>
+        </div>
+
+        <div class="analisa-bawah">
+          <strong id="kategoriAnalisa">Analisa otomatis</strong>
+          <p id="saranAnalisa">Menunggu data...</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
